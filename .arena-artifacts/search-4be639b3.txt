@@ -1,0 +1,32 @@
+TMOD/src/gun.c:157: void build_weapon(mesh_t *m, int type)
+TMOD/src/hud.c:166: q = hud_draw_text(q, context, weapon_name(c->current), 438, 440, 1, gray);
+TMOD/src/hud.c:174: p = put_int(p, weapon_capacity(c->current));
+TMOD/src/hud.h:7: #include "weapons.h"
+TMOD/src/main.c:33: #include "weapons.h"
+TMOD/src/main.c:56: static mesh_t weapon_models[WEAPON_COUNT];
+TMOD/src/main.c:403: mesh_init(&weapon_models[i], 1024, 512, 0);
+TMOD/src/main.c:404: build_weapon(&weapon_models[i], i);
+TMOD/src/main.c:478: /* La gravity gun solo responde cuando esta equipada. */
+TMOD/src/main.c:543: &gun : &weapon_models[combat.current];
+TMOD/src/objects.c:2: * TMOD - Objetos dinamicos y physics gun
+TMOD/src/objects.h:2: * TMOD - Objetos dinamicos, menu y physics gun
+TMOD/src/tmod.h:17: /* Mascaras de botones usadas por camara, menu y physics gun. */
+TMOD/src/tmod.h:89: /* Estado compartido con el menu y la gravity gun. */
+TMOD/src/tmod.h:120: void build_weapon(mesh_t *m, int type);
+TMOD/src/weapons.c:7: #include "weapons.h"
+TMOD/src/weapons.c:18: } weapon_info_t;
+TMOD/src/weapons.c:20: static const weapon_info_t INFO[WEAPON_COUNT] = {
+TMOD/src/weapons.c:28: int weapon_capacity(int weapon) { return INFO[weapon].capacity; }
+TMOD/src/weapons.c:29: const char *weapon_name(int weapon) { return INFO[weapon].name; }
+TMOD/src/weapons.c:46: for (i = 0; i < MAX_ROCKETS; i++) c->rockets[i].life = 0.0f;
+TMOD/src/weapons.c:228: const weapon_info_t *w = &INFO[c->current];
+TMOD/src/weapons.c:247: rocket_t *r = &c->rockets[i];
+TMOD/src/weapons.c:293: static void update_weapon(combat_t *c, camera_t *cam, const mesh_t *map,
+TMOD/src/weapons.c:296: const weapon_info_t *w;
+TMOD/src/weapons.c:343: if (input_enabled) update_weapon(c, cam, map, world, dt);
+TMOD/src/weapons.c:347: rocket_t *r = &c->rockets[i];
+TMOD/src/weapons.c:459: const rocket_t *r = &c->rockets[i];
+TMOD/src/weapons.h:31: } rocket_t;
+TMOD/src/weapons.h:41: rocket_t rockets[MAX_ROCKETS];
+TMOD/src/weapons.h:48: int weapon_capacity(int weapon);
+TMOD/src/weapons.h:49: const char *weapon_name(int weapon);

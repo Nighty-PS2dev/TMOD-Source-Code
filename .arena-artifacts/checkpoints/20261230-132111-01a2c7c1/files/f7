@@ -1,0 +1,160 @@
+/*
+ * TMOD - HUD y fuente bitmap compartida
+ * Fuente 5x7 dibujada con rectangulos, sin texturas externas.
+ */
+
+#include <tamtypes.h>
+#include <draw.h>
+
+#include "hud.h"
+
+/* Bit 4 = columna izquierda. */
+static const unsigned char GLYPHS[26][7] = {
+	{0x0E,0x11,0x11,0x1F,0x11,0x11,0x11}, /* A */
+	{0x1E,0x11,0x11,0x1E,0x11,0x11,0x1E}, /* B */
+	{0x0E,0x11,0x10,0x10,0x10,0x11,0x0E}, /* C */
+	{0x1E,0x11,0x11,0x11,0x11,0x11,0x1E}, /* D */
+	{0x1F,0x10,0x10,0x1E,0x10,0x10,0x1F}, /* E */
+	{0x1F,0x10,0x10,0x1E,0x10,0x10,0x10}, /* F */
+	{0x0E,0x11,0x10,0x17,0x11,0x11,0x0F}, /* G */
+	{0x11,0x11,0x11,0x1F,0x11,0x11,0x11}, /* H */
+	{0x0E,0x04,0x04,0x04,0x04,0x04,0x0E}, /* I */
+	{0x07,0x02,0x02,0x02,0x02,0x12,0x0C}, /* J */
+	{0x11,0x12,0x14,0x18,0x14,0x12,0x11}, /* K */
+	{0x10,0x10,0x10,0x10,0x10,0x10,0x1F}, /* L */
+	{0x11,0x1B,0x15,0x15,0x11,0x11,0x11}, /* M */
+	{0x11,0x19,0x15,0x13,0x11,0x11,0x11}, /* N */
+	{0x0E,0x11,0x11,0x11,0x11,0x11,0x0E}, /* O */
+	{0x1E,0x11,0x11,0x1E,0x10,0x10,0x10}, /* P */
+	{0x0E,0x11,0x11,0x11,0x15,0x12,0x0D}, /* Q */
+	{0x1E,0x11,0x11,0x1E,0x14,0x12,0x11}, /* R */
+	{0x0F,0x10,0x10,0x0E,0x01,0x01,0x1E}, /* S */
+	{0x1F,0x04,0x04,0x04,0x04,0x04,0x04}, /* T */
+	{0x11,0x11,0x11,0x11,0x11,0x11,0x0E}, /* U */
+	{0x11,0x11,0x11,0x11,0x11,0x0A,0x04}, /* V */
+	{0x11,0x11,0x11,0x15,0x15,0x15,0x0A}, /* W */
+	{0x11,0x11,0x0A,0x04,0x0A,0x11,0x11}, /* X */
+	{0x11,0x11,0x0A,0x04,0x04,0x04,0x04}, /* Y */
+	{0x1F,0x01,0x02,0x04,0x08,0x10,0x1F}  /* Z */
+};
+
+static const unsigned char G_0[] = {0x0E,0x11,0x13,0x15,0x19,0x11,0x0E};
+static const unsigned char G_1[] = {0x04,0x0C,0x04,0x04,0x04,0x04,0x0E};
+static const unsigned char G_2[] = {0x0E,0x11,0x01,0x06,0x08,0x10,0x1F};
+static const unsigned char G_3[] = {0x1F,0x02,0x04,0x02,0x01,0x11,0x0E};
+static const unsigned char G_4[] = {0x02,0x06,0x0A,0x12,0x1F,0x02,0x02};
+static const unsigned char G_5[] = {0x1F,0x10,0x1E,0x01,0x01,0x11,0x0E};
+static const unsigned char G_6[] = {0x06,0x08,0x10,0x1E,0x11,0x11,0x0E};
+static const unsigned char G_7[] = {0x1F,0x01,0x02,0x04,0x08,0x08,0x08};
+static const unsigned char G_8[] = {0x0E,0x11,0x11,0x0E,0x11,0x11,0x0E};
+static const unsigned char G_9[] = {0x0E,0x11,0x11,0x0F,0x01,0x02,0x0C};
+static const unsigned char G_SPACE[] = {0,0,0,0,0,0,0};
+static const unsigned char G_COLON[] = {0,0x04,0x04,0,0x04,0x04,0};
+static const unsigned char G_DOT[] = {0,0,0,0,0,0x06,0x06};
+static const unsigned char G_DASH[] = {0,0,0,0x1F,0,0,0};
+static const unsigned char G_SLASH[] = {0x01,0x01,0x02,0x04,0x08,0x10,0x10};
+static const unsigned char G_PLUS[] = {0,0x04,0x04,0x1F,0x04,0x04,0};
+static const unsigned char G_QUESTION[] = {0x0E,0x11,0x01,0x02,0x04,0,0x04};
+static const unsigned char G_EXCLAM[] = {0x04,0x04,0x04,0x04,0x04,0,0x04};
+
+static const unsigned char *font_glyph(char c)
+{
+	if (c >= 'A' && c <= 'Z') return GLYPHS[c - 'A'];
+	switch (c) {
+	case '0': return G_0; case '1': return G_1;
+	case '2': return G_2; case '3': return G_3;
+	case '4': return G_4; case '5': return G_5;
+	case '6': return G_6; case '7': return G_7;
+	case '8': return G_8; case '9': return G_9;
+	case ':': return G_COLON; case '.': return G_DOT;
+	case '-': return G_DASH; case '/': return G_SLASH;
+	case '+': return G_PLUS; case '?': return G_QUESTION;
+	case '!': return G_EXCLAM; default: return G_SPACE;
+	}
+}
+
+color_t hud_color(int r, int g, int b, int a)
+{
+	color_t c;
+	c.r = (u8)r; c.g = (u8)g; c.b = (u8)b; c.a = (u8)a; c.q = 1.0f;
+	return c;
+}
+
+qword_t *hud_draw_text(qword_t *q, int context, const char *text,
+		       float x, float y, int scale, color_t color)
+{
+	float cx = x;
+	int s;
+
+	if (scale <= 0) return q;
+	for (s = 0; text[s]; s++) {
+		const unsigned char *glyph = font_glyph(text[s]);
+		int r, c;
+		for (r = 0; r < 7; r++) {
+			unsigned char bits = glyph[r];
+			for (c = 0; c < 5; c++) {
+				rect_t rc;
+				if (!(bits & (0x10 >> c))) continue;
+				rc.v0.x = cx + c * scale;
+				rc.v0.y = y + r * scale;
+				rc.v0.z = 0;
+				rc.v1.x = rc.v0.x + scale;
+				rc.v1.y = rc.v0.y + scale;
+				rc.v1.z = 0;
+				rc.color = color;
+				q = draw_rect_filled(q, context, &rc);
+			}
+		}
+		cx += 6.0f * scale;
+	}
+	return q;
+}
+
+static char *put_str(char *p, const char *s)
+{
+	while (*s) *p++ = *s++;
+	return p;
+}
+
+static char *put_int(char *p, int v)
+{
+	char tmp[12];
+	int n = 0;
+	if (v < 0) { *p++ = '-'; v = -v; }
+	if (v == 0) { *p++ = '0'; return p; }
+	while (v > 0 && n < 12) { tmp[n++] = (char)('0' + (v % 10)); v /= 10; }
+	while (n > 0) *p++ = tmp[--n];
+	return p;
+}
+
+qword_t *hud_draw(qword_t *q, int context, float fps, camera_t *cam)
+{
+	char buf[64];
+	char *p = buf;
+	rect_t cross_h, cross_v, bg, border;
+
+	p = put_str(p, "FPS: "); p = put_int(p, (int)(fps + 0.5f));
+	p = put_str(p, "  X "); p = put_int(p, (int)cam->pos[0]);
+	p = put_str(p, " Y "); p = put_int(p, (int)cam->pos[1]);
+	p = put_str(p, " Z "); p = put_int(p, (int)cam->pos[2]);
+	*p = '\0';
+
+	bg.v0.x = 6.0f; bg.v0.y = 6.0f; bg.v0.z = 0;
+	bg.v1.x = 356.0f; bg.v1.y = 46.0f; bg.v1.z = 0;
+	bg.color = hud_color(10, 14, 20, 255);
+	q = draw_rect_filled(q, context, &bg);
+	border = bg; border.color = hud_color(70, 90, 120, 255);
+	q = draw_rect_outline(q, context, &border);
+	q = hud_draw_text(q, context, buf, 16.0f, 16.0f, 2,
+			  hud_color(120, 230, 140, 255));
+
+	cross_h.v0.x = 314.0f; cross_h.v0.y = 255.0f; cross_h.v0.z = 0;
+	cross_h.v1.x = 326.0f; cross_h.v1.y = 257.0f; cross_h.v1.z = 0;
+	cross_h.color = hud_color(240, 240, 220, 255);
+	q = draw_rect_filled(q, context, &cross_h);
+	cross_v.v0.x = 319.0f; cross_v.v0.y = 250.0f; cross_v.v0.z = 0;
+	cross_v.v1.x = 321.0f; cross_v.v1.y = 262.0f; cross_v.v1.z = 0;
+	cross_v.color = hud_color(240, 240, 220, 255);
+	q = draw_rect_filled(q, context, &cross_v);
+	return q;
+}

@@ -1,0 +1,26 @@
+TMOD/src/gun.c:95: static void place_gun(mesh_t *m, float yaw)
+TMOD/src/gun.c:153: place_gun(m);
+TMOD/src/hud.c:134: qword_t *hud_draw(qword_t *q, int context, float fps, const combat_t *c)
+TMOD/src/hud.h:9: qword_t *hud_draw(qword_t *q, int context, float fps, const combat_t *c);
+TMOD/src/main.c:55: static combat_t combat;
+TMOD/src/main.c:363: combat_init(&combat);
+TMOD/src/main.c:366: build_weapon(&weapon_models[i], i);
+TMOD/src/main.c:489: q = hud_draw(q, 0, fps_smooth, &cam);
+TMOD/src/tmod.h:119: void build_weapon(mesh_t *m, int type);
+TMOD/src/weapons.c:40: void combat_respawn(combat_t *c)
+TMOD/src/weapons.c:51: void combat_init(combat_t *c)
+TMOD/src/weapons.c:58: combat_respawn(c);
+TMOD/src/weapons.c:61: static void burst(combat_t *c, const float *pos, int count, float speed,
+TMOD/src/weapons.c:79: static void add_hole(combat_t *c, const float *pos, const float *normal,
+TMOD/src/weapons.c:159: static void explode(combat_t *c, camera_t *cam, object_world_t *world,
+TMOD/src/weapons.c:191: static void fire(combat_t *c, camera_t *cam, const mesh_t *map,
+TMOD/src/weapons.c:249: static void update_weapon(combat_t *c, camera_t *cam, const mesh_t *map,
+TMOD/src/weapons.c:290: void combat_update(combat_t *c, camera_t *cam, const mesh_t *map,
+TMOD/src/weapons.c:332: void combat_push_objects(object_world_t *world, const camera_t *cam)
+TMOD/src/weapons.c:376: void combat_render(const combat_t *c, const camera_t *cam, const MATRIX screen,
+TMOD/src/weapons.h:42: } combat_t;
+TMOD/src/weapons.h:44: void combat_init(combat_t *c);
+TMOD/src/weapons.h:45: void combat_respawn(combat_t *c);
+TMOD/src/weapons.h:49: void combat_update(combat_t *c, camera_t *cam, const mesh_t *map,
+TMOD/src/weapons.h:52: void combat_push_objects(object_world_t *world, const camera_t *cam);
+TMOD/src/weapons.h:53: void combat_render(const combat_t *c, const camera_t *cam, const MATRIX screen,

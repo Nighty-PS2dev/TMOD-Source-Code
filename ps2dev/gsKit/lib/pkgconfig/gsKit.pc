@@ -1,0 +1,13 @@
+prefix=/__w/ps2dev/ps2dev/ps2dev/ps2sdk/ports
+exec_prefix=/__w/ps2dev/ps2dev/ps2dev/ps2sdk/ports
+libdir=/__w/ps2dev/ps2dev/ps2dev/gsKit/lib
+sharedlibdir=/__w/ps2dev/ps2dev/ps2dev/gsKit/lib
+includedir=/__w/ps2dev/ps2dev/ps2dev/gsKit/include
+
+Name: gsKit
+Description: gsKit graphics library for Sony Playstation 2
+Version: 0.0.0
+
+Requires: 
+Libs: -L/__w/ps2dev/ps2dev/ps2dev/gsKit/lib -lgskit -ldmakit -lgskit_toolkit /__w/ps2dev/ps2dev/ps2dev/ps2sdk/ports/lib/libjpeg.a /__w/ps2dev/ps2dev/ps2dev/ps2sdk/ports/lib/liblzma.a /__w/ps2dev/ps2dev/ps2dev/ps2sdk/ports/lib/libtiff.a /__w/ps2dev/ps2dev/ps2dev/ps2sdk/ports/lib/libz.a /__w/ps2dev/ps2dev/ps2dev/ps2sdk/ports/lib/libpng.a
+Cflags: -I/__w/ps2dev/ps2dev/ps2dev/gsKit/include

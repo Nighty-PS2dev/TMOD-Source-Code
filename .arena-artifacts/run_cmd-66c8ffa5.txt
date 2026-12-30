@@ -1,0 +1,42 @@
+exit code 2
+== Pruebas host ==
+map: 1060 verts, 530 tris, 37 colliders
+rest: x=0.00 y=30.00 z=500.00 feet=0.00 ground=1
+forward: x=0.00 y=30.00 z=430.00
+jump: max feet=41.40 final feet=0.00 ground=1
+tower collision: x=280.00 z=-293.00 feet=0.00
+stairs: x=-230.00 z=75.00 feet=80.00 max=80.00 ground=1
+physics tests: OK
+placement: 0.00 3.75 451.07 valid=1
+fall: y=3.750 bottom=0.000 grounded=1 state=0
+target: 1 expected=1 distance=49.47
+grab: held=1 state=1
+held follow: z=462.38
+suspend: state=2 y=10.74
+manip: x 0.00->0.57 rot 0.00->0.04
+objects tests: OK
+gun controls tests: OK
+player block: z=463.25 feet=0.00
+player support: feet=17.20 ground=1 top=17.20
+map support: bottom=18.00 grounded=1
+stack: a bottom=0.00 top=10.80; b bottom=10.80 top=21.60
+dynamic tests: OK
+menu select: open=1 placing=1 selected=1 valid=1
+menu spawn: open=0 count=1
+menu tests: OK
+todas las pruebas host: OK
+== Compilacion ==
+mips64r5900el-ps2-elf-gcc -D_EE -G0 -O2 -Wall -gdwarf-2 -gz  -I/home/nighty/ps2dev/ps2sdk/ee/include -I/home/nighty/ps2dev/ps2sdk/common/include -I.  -c src/main.c -o src/main.o
+[STDERR]
+src/main.c: In function 'main':
+src/main.c:489:48: error: passing argument 4 of 'hud_draw' from incompatible pointer type [-Wincompatible-pointer-types]
+  489 |                 q = hud_draw(q, 0, fps_smooth, &cam);
+      |                                                ^~~~
+      |                                                |
+      |                                                camera_t *
+In file included from src/main.c:34:
+src/hud.h:9:71: note: expected 'const combat_t *' but argument is of type 'camera_t *'
+    9 | qword_t *hud_draw(qword_t *q, int context, float fps, const combat_t *c);
+      |                                                       ~~~~~~~~~~~~~~~~^
+make: *** [/home/nighty/ps2dev/ps2sdk/samples/Makefile.eeglobal:65: src/main.o] Error 1
+[Process exited with code 2]

@@ -1,0 +1,77 @@
+{
+ "id": "20261230-132111-01a2c7c1",
+ "lane": "a",
+ "chat_id": "01a2c7bd-1e2c-766a-9bfe-0a788ca55fb5",
+ "created": 1798648333,
+ "entries": [
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\object_models.c",
+   "existed": true,
+   "store": "f0",
+   "size": 17768
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\tmod.h",
+   "existed": true,
+   "store": "f1",
+   "size": 4705
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\camera.c",
+   "existed": true,
+   "store": "f2",
+   "size": 12196
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\gun.c",
+   "existed": true,
+   "store": "f3",
+   "size": 5328
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\weapons.h",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\weapons.c",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\menu.c",
+   "existed": true,
+   "store": "f6",
+   "size": 5279
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\hud.c",
+   "existed": true,
+   "store": "f7",
+   "size": 5686
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\hud.h",
+   "existed": true,
+   "store": "f8",
+   "size": 334
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\main.c",
+   "existed": true,
+   "store": "f9",
+   "size": 13758
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\Makefile",
+   "existed": true,
+   "store": "f10",
+   "size": 953
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\patch_tmod.py",
+   "existed": false,
+   "store": null
+  }
+ ]
+}

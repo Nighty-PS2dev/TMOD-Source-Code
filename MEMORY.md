@@ -1,0 +1,3 @@
+- Compilar: `wsl bash /mnt/c/Users/Usuario/Documents/TMOD/build_tmod10.sh` → `TMOD/TMOD10.elf` (no tocar TMOD.elf).
+- Personajes/NPC en `TMOD/src/actors.c` (male01-09, female01-04/06/07; máx. 6 NPC, solo puñetazos por ahora).
+- Futuro: sistema de 2 jugadores.

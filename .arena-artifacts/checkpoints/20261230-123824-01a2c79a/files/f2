@@ -1,0 +1,182 @@
+/* TMOD - Menu de 15 objetos (3 filas x 5 columnas). */
+
+#include <tamtypes.h>
+#include <draw.h>
+
+#include "menu.h"
+#include "hud.h"
+
+#define MENU_COLS 5
+#define MENU_ROWS 3
+
+static void close_menu(object_menu_t *menu)
+{
+	menu->open = 0;
+	menu->placing = 0;
+	menu->placement_valid = 0;
+	menu->placement_visible = 0;
+}
+
+void menu_init(object_menu_t *menu)
+{
+	menu->open = 0;
+	menu->selected = 0;
+	menu->placing = 0;
+	menu->placement_valid = 0;
+	menu->placement_visible = 0;
+	menu->placement_pos[0] = 0.0f;
+	menu->placement_pos[1] = 0.0f;
+	menu->placement_pos[2] = 0.0f;
+	menu->placement_pos[3] = 1.0f;
+}
+
+int menu_update(object_menu_t *menu, object_world_t *world,
+		camera_t *cam, const mesh_t *map)
+{
+	unsigned short pressed = cam->buttons_pressed;
+	int row, col;
+
+	if (!menu->open) {
+		if (pressed & TMOD_PAD_TRIANGLE) {
+			menu->open = 1;
+			menu->placing = 0;
+			menu->placement_valid = 0;
+			menu->placement_visible = 0;
+			return 1;
+		}
+		return 0;
+	}
+
+	/* Triangulo siempre cierra/cancela; Circle cancela solo la preview. */
+	if (pressed & TMOD_PAD_TRIANGLE) {
+		close_menu(menu);
+		return 1;
+	}
+	if (menu->placing) {
+		objects_compute_placement(world, menu, cam, map);
+		if (pressed & TMOD_PAD_CIRCLE) {
+			menu->placing = 0;
+			menu->placement_valid = 0;
+			menu->placement_visible = 0;
+			return 1;
+		}
+		if (pressed & TMOD_PAD_CROSS) {
+			if (menu->placement_valid) {
+				int index = objects_spawn(world, menu->selected,
+							 &menu->placement_pos);
+				if (index >= 0) {
+					close_menu(menu);
+					return 1;
+				}
+			}
+		}
+		return 1;
+	}
+
+	row = menu->selected / MENU_COLS;
+	col = menu->selected % MENU_COLS;
+	if (pressed & TMOD_PAD_UP) row = (row + MENU_ROWS - 1) % MENU_ROWS;
+	if (pressed & TMOD_PAD_DOWN) row = (row + 1) % MENU_ROWS;
+	if (pressed & TMOD_PAD_LEFT) col = (col + MENU_COLS - 1) % MENU_COLS;
+	if (pressed & TMOD_PAD_RIGHT) col = (col + 1) % MENU_COLS;
+	menu->selected = row * MENU_COLS + col;
+
+	if (pressed & TMOD_PAD_CROSS) {
+		menu->placing = 1;
+		menu->placement_valid = 0;
+		menu->placement_visible = 0;
+		objects_compute_placement(world, menu, cam, map);
+	}
+	/* El menu consume la entrada incluso si no hay un cambio. */
+	return 1;
+}
+
+#ifndef TMOD_HOST_TEST
+static qword_t *panel_rect(qword_t *q, int context, float x0, float y0,
+			   float x1, float y1, color_t color, int outline)
+{
+	rect_t r;
+	r.v0.x = x0; r.v0.y = y0; r.v0.z = 0;
+	r.v1.x = x1; r.v1.y = y1; r.v1.z = 0;
+	r.color = color;
+	if (outline) return draw_rect_outline(q, context, &r);
+	return draw_rect_filled(q, context, &r);
+}
+
+static color_t icon_color(const VECTOR color)
+{
+	int r = (int)(color[0] * 255.0f);
+	int g = (int)(color[1] * 255.0f);
+	int b = (int)(color[2] * 255.0f);
+	if (r < 0) r = 0;
+	if (r > 255) r = 255;
+	if (g < 0) g = 0;
+	if (g > 255) g = 255;
+	if (b < 0) b = 0;
+	if (b > 255) b = 255;
+	return hud_color(r, g, b, 255);
+}
+
+qword_t *menu_draw(qword_t *q, int context, const object_menu_t *menu,
+		   const object_world_t *world)
+{
+	color_t panel = hud_color(12, 18, 28, 255);
+	color_t cell = hud_color(25, 35, 47, 255);
+	color_t selected = hud_color(30, 75, 91, 255);
+	color_t border = hud_color(60, 150, 170, 255);
+	color_t text = hud_color(225, 235, 240, 255);
+	color_t cyan = hud_color(70, 235, 255, 255);
+	color_t green = hud_color(120, 240, 150, 255);
+	color_t red = hud_color(255, 120, 105, 255);
+	int i;
+
+	if (!menu->open) return q;
+	q = panel_rect(q, context, 14, 70, 626, 492, panel, 0);
+	q = panel_rect(q, context, 14, 70, 626, 492, border, 1);
+	q = hud_draw_text(q, context, menu->placing ? "COLOCAR" : "OBJETOS",
+			  30, 84, 2, cyan);
+	q = hud_draw_text(q, context,
+		menu->placing ? "PREVIEW EN EL SUELO" : "D-PAD: FILA/COLUMNA",
+		30, 110, 1, text);
+
+	for (i = 0; i < OBJECT_TYPE_COUNT; i++) {
+		int row = i / MENU_COLS, col = i % MENU_COLS;
+		float x = 26.0f + col * 118.0f;
+		float y = 140.0f + row * 76.0f;
+		int is_selected = i == menu->selected;
+		q = panel_rect(q, context, x, y, x + 110, y + 64,
+			is_selected ? selected : cell, 0);
+		q = panel_rect(q, context, x, y, x + 110, y + 64,
+			is_selected ? cyan : border, 1);
+		q = panel_rect(q, context, x + 6, y + 8, x + 25, y + 27,
+			icon_color(world->types[i].icon), 0);
+		q = hud_draw_text(q, context, world->types[i].name,
+			x + 31, y + 13, 1, is_selected ? cyan : text);
+	}
+
+	if (menu->placing) {
+		q = hud_draw_text(q, context, "SELECCIONADO", 30, 374, 1, text);
+		q = hud_draw_text(q, context, world->types[menu->selected].name,
+			  130, 370, 2, cyan);
+		q = hud_draw_text(q, context, "X: COLOCAR   CIRCULO: CANCELAR",
+			  30, 408, 1, text);
+		q = hud_draw_text(q, context,
+			menu->placement_valid ? "SUELO VALIDO: PRESIONA X" :
+			"APUNTA A UNA SUPERVICIE HORIZONTAL",
+			30, 432, 1, menu->placement_valid ? green : red);
+		q = hud_draw_text(q, context, "TRIANGULO: CERRAR MENU",
+			  30, 458, 1, text);
+	} else {
+		q = hud_draw_text(q, context, "SELECCION", 30, 374, 1, text);
+		q = hud_draw_text(q, context, world->types[menu->selected].name,
+			  110, 370, 2, cyan);
+		q = hud_draw_text(q, context, "X: ELEGIR   TRIANGULO: CERRAR",
+			  30, 408, 1, text);
+		q = hud_draw_text(q, context, "R2: AGARRAR   R3: SUSPENDER",
+			  30, 432, 1, text);
+		q = hud_draw_text(q, context, "L2: MOVER Y ROTAR OBJETO",
+			  30, 458, 1, text);
+	}
+	return q;
+}
+#endif /* !TMOD_HOST_TEST */

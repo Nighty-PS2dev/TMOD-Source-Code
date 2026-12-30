@@ -1,0 +1,94 @@
+TMOD/src/objects.c:23: #define OBJECT_MAX_FALL      300.0f
+TMOD/src/objects.c:41: static void set_vec(VECTOR out, float x, float y, float z, float w)
+TMOD/src/objects.c:46: static void copy_vec(VECTOR out, const VECTOR in)
+TMOD/src/objects.c:51: static void zero_vec(VECTOR out)
+TMOD/src/objects.c:56: static void transform_point(const MATRIX m, const VECTOR *v, float out[4])
+TMOD/src/objects.c:66: static void camera_forward(const camera_t *cam, VECTOR out)
+TMOD/src/objects.c:74: static int aabb_overlap(const collider_t *a, const collider_t *b, float eps)
+TMOD/src/objects.c:82: static void update_instance_transform(object_instance_t *obj,
+TMOD/src/objects.c:117: static float wrap_angle(float angle)
+TMOD/src/objects.c:126: static float face_alignment(const object_instance_t *obj)
+TMOD/src/objects.c:132: static float face_alignment_angles(float x, float y, float z)
+TMOD/src/objects.c:145: static void choose_settle_target(object_instance_t *obj)
+TMOD/src/objects.c:208: static float object_support_height(object_world_t *world, const mesh_t *map,
+TMOD/src/objects.c:211: static void update_settling(object_world_t *world, const mesh_t *map,
+TMOD/src/objects.c:226: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:232: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:238: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:241: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:250: void objects_sync(object_world_t *world)
+TMOD/src/objects.c:254: for (i = 0; i < OBJECT_MAX_INSTANCES; i++) {
+TMOD/src/objects.c:257: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:261: void objects_init(object_world_t *world)
+TMOD/src/objects.c:271: object_model_build(&world->types[i], i);
+TMOD/src/objects.c:274: int objects_spawn(object_world_t *world, int type, const VECTOR *center)
+TMOD/src/objects.c:280: for (i = 0; i < OBJECT_MAX_INSTANCES; i++) {
+TMOD/src/objects.c:283: if (i == OBJECT_MAX_INSTANCES) return -1;
+TMOD/src/objects.c:298: update_instance_transform(obj, &world->types[type]);
+TMOD/src/objects.c:303: int objects_collision_list(object_world_t *world, collider_t *out, int max_out)
+TMOD/src/objects.c:308: for (i = 0; i < OBJECT_MAX_INSTANCES; i++) {
+TMOD/src/objects.c:322: static int ray_aabb(const VECTOR *origin, const VECTOR *direction,
+TMOD/src/objects.c:354: static int ray_ground(const VECTOR *origin, const VECTOR *direction,
+TMOD/src/objects.c:366: static int raycast_map(const mesh_t *map, const VECTOR *origin,
+TMOD/src/objects.c:396: static int raycast_objects(object_world_t *world, const VECTOR *origin,
+TMOD/src/objects.c:404: for (i = 0; i < OBJECT_MAX_INSTANCES; i++) {
+TMOD/src/objects.c:420: static void update_target(object_world_t *world, camera_t *cam,
+TMOD/src/objects.c:430: for (i = 0; i < OBJECT_MAX_INSTANCES; i++)
+TMOD/src/objects.c:489: static int instance_hits_world(const object_world_t *world, const mesh_t *map,
+TMOD/src/objects.c:501: for (i = 0; i < OBJECT_MAX_INSTANCES; i++) {
+TMOD/src/objects.c:511: static int xz_overlap(const collider_t *a, const collider_t *b)
+TMOD/src/objects.c:519: static float object_support_height(object_world_t *world, const mesh_t *map,
+TMOD/src/objects.c:534: for (i = 0; i < OBJECT_MAX_INSTANCES; i++) {
+TMOD/src/objects.c:544: static void ground_instance(object_world_t *world, const mesh_t *map,
+TMOD/src/objects.c:550: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:554: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:561: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:569: static void move_object_axis(object_world_t *world, const mesh_t *map,
+TMOD/src/objects.c:582: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:585: for (i = 0; i < OBJECT_MAX_INSTANCES; i++) {
+TMOD/src/objects.c:637: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:642: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:655: static void update_free_objects(object_world_t *world, const mesh_t *map, float dt)
+TMOD/src/objects.c:659: for (i = 0; i < OBJECT_MAX_INSTANCES; i++) {
+TMOD/src/objects.c:698: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:702: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:708: if (obj->vel[1] < -OBJECT_MAX_FALL) obj->vel[1] = -OBJECT_MAX_FALL;
+TMOD/src/objects.c:742: static void release_held(object_world_t *world)
+TMOD/src/objects.c:756: static void grab_object(object_world_t *world)
+TMOD/src/objects.c:774: static void end_manipulation(object_world_t *world)
+TMOD/src/objects.c:790: static void begin_manipulation(object_world_t *world, int index)
+TMOD/src/objects.c:794: if (index < 0 || index >= OBJECT_MAX_INSTANCES ||
+TMOD/src/objects.c:813: static void suspend_pressed(object_world_t *world, camera_t *cam)
+TMOD/src/objects.c:822: if (index < 0 || index >= OBJECT_MAX_INSTANCES ||
+TMOD/src/objects.c:837: static void update_held(object_world_t *world, camera_t *cam, const mesh_t *map,
+TMOD/src/objects.c:878: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:881: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:894: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:898: static void throw_held(object_world_t *world, camera_t *cam)
+TMOD/src/objects.c:904: if (index < 0 || index >= OBJECT_MAX_INSTANCES ||
+TMOD/src/objects.c:926: static void update_manipulation(object_world_t *world, camera_t *cam,
+TMOD/src/objects.c:954: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:957: update_instance_transform(obj, &world->types[obj->type]);
+TMOD/src/objects.c:963: void objects_update(object_world_t *world, camera_t *cam, const mesh_t *map,
+TMOD/src/objects.c:1026: void objects_collide_player(object_world_t *world, camera_t *cam)
+TMOD/src/objects.c:1038: for (i = 0; i < OBJECT_MAX_INSTANCES; i++) {
+TMOD/src/objects.c:1069: int objects_compute_placement(object_world_t *world, object_menu_t *menu,
+TMOD/src/objects.c:1082: menu->selected >= OBJECT_TYPE_COUNT || world->count >= OBJECT_MAX_INSTANCES)
+TMOD/src/objects.c:1106: for (i = 0; i < OBJECT_MAX_INSTANCES; i++) {
+TMOD/src/objects.c:1125: world->types[menu->selected].bounds.y0,
+TMOD/src/objects.c:1128: update_instance_transform(&candidate, &world->types[menu->selected]);
+TMOD/src/objects.c:1151: static void render_mesh(const mesh_t *mesh, const MATRIX screen,
+TMOD/src/objects.c:1165: static int object_in_view(const MATRIX world_view,
+TMOD/src/objects.c:1185: void objects_render(object_world_t *world, MATRIX world_view,
+TMOD/src/objects.c:1192: for (i = 0; i < OBJECT_MAX_INSTANCES; i++) {
+TMOD/src/objects.c:1195: if (!object_in_view(world_view, obj, &world->types[obj->type])) continue;
+TMOD/src/objects.c:1197: render_mesh(&world->types[obj->type].mesh, obj->screen, callback, user);
+TMOD/src/objects.c:1201: void objects_render_preview(object_world_t *world, const object_menu_t *menu,
+TMOD/src/objects.c:1213: update_instance_transform(&preview, &world->types[preview.type]);
+TMOD/src/objects.c:1214: if (!object_in_view(world_view, &preview, &world->types[preview.type])) return;
+TMOD/src/objects.c:1216: render_mesh(&world->types[preview.type].mesh, preview.screen, callback, user);
+TMOD/src/objects.c:1219: static int project_overlay_point(const MATRIX matrix, float x, float y, float z,
+TMOD/src/objects.c:1240: static qword_t *overlay_bounds(qword_t *q, int context, const MATRIX matrix,
+TMOD/src/objects.c:1271: qword_t *objects_draw_overlay(qword_t *q, int context, object_world_t *world,
+TMOD/src/objects.c:1281: for (i = 0; i < OBJECT_MAX_INSTANCES; i++) {
+TMOD/src/objects.c:1288: const object_type_t *type = &world->types[menu->selected];

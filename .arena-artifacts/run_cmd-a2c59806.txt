@@ -1,0 +1,41 @@
+exit code 0
+== Pruebas host ==
+map: 1060 verts, 530 tris, 37 colliders
+rest: x=0.00 y=30.00 z=500.00 feet=0.00 ground=1
+forward: x=0.00 y=30.00 z=430.00
+jump: max feet=41.40 final feet=0.00 ground=1
+tower collision: x=280.00 z=-293.00 feet=0.00
+stairs: x=-230.00 z=75.00 feet=80.00 max=80.00 ground=1
+physics tests: OK
+placement: 0.00 3.75 451.07 valid=1
+fall: y=3.750 bottom=0.000 grounded=1 state=0
+target: 1 expected=1 distance=49.47
+grab: held=1 state=1
+held follow: z=462.38
+suspend: state=2 y=10.74
+manip: x 0.00->0.57 rot 0.00->0.04
+objects tests: OK
+gun controls tests: OK
+player block: z=463.25 feet=0.00
+player support: feet=17.20 ground=1 top=17.20
+map support: bottom=18.00 grounded=1
+stack: a bottom=0.00 top=10.80; b bottom=10.80 top=21.60
+dynamic tests: OK
+menu select: open=1 placing=1 selected=1 valid=1
+menu spawn: open=0 count=1
+menu tests: OK
+todas las pruebas host: OK
+== Compilacion ==
+mips64r5900el-ps2-elf-gcc -D_EE -G0 -O2 -Wall -gdwarf-2 -gz  -I/home/nighty/ps2dev/ps2sdk/ee/include -I/home/nighty/ps2dev/ps2sdk/common/include -I.  -c src/main.c -o src/main.o
+mips64r5900el-ps2-elf-gcc -D_EE -G0 -O2 -Wall -gdwarf-2 -gz  -I/home/nighty/ps2dev/ps2sdk/ee/include -I/home/nighty/ps2dev/ps2sdk/common/include -I.  -c src/map.c -o src/map.o
+mips64r5900el-ps2-elf-gcc -D_EE -G0 -O2 -Wall -gdwarf-2 -gz  -I/home/nighty/ps2dev/ps2sdk/ee/include -I/home/nighty/ps2dev/ps2sdk/common/include -I.  -c src/gun.c -o src/gun.o
+mips64r5900el-ps2-elf-gcc -D_EE -G0 -O2 -Wall -gdwarf-2 -gz  -I/home/nighty/ps2dev/ps2sdk/ee/include -I/home/nighty/ps2dev/ps2sdk/common/include -I.  -c src/hud.c -o src/hud.o
+mips64r5900el-ps2-elf-gcc -D_EE -G0 -O2 -Wall -gdwarf-2 -gz  -I/home/nighty/ps2dev/ps2sdk/ee/include -I/home/nighty/ps2dev/ps2sdk/common/include -I.  -c src/camera.c -o src/camera.o
+mips64r5900el-ps2-elf-gcc -D_EE -G0 -O2 -Wall -gdwarf-2 -gz  -I/home/nighty/ps2dev/ps2sdk/ee/include -I/home/nighty/ps2dev/ps2sdk/common/include -I.  -c src/objects.c -o src/objects.o
+mips64r5900el-ps2-elf-gcc -D_EE -G0 -O2 -Wall -gdwarf-2 -gz  -I/home/nighty/ps2dev/ps2sdk/ee/include -I/home/nighty/ps2dev/ps2sdk/common/include -I.  -c src/object_models.c -o src/object_models.o
+mips64r5900el-ps2-elf-gcc -D_EE -G0 -O2 -Wall -gdwarf-2 -gz  -I/home/nighty/ps2dev/ps2sdk/ee/include -I/home/nighty/ps2dev/ps2sdk/common/include -I.  -c src/menu.c -o src/menu.o
+mips64r5900el-ps2-elf-gcc -T/home/nighty/ps2dev/ps2sdk/ee/startup/linkfile -O2 -o TMOD10.elf src/main.o src/map.o src/gun.o src/hud.o src/camera.o src/objects.o src/object_models.o src/menu.o -L/home/nighty/ps2dev/ps2sdk/ee/lib -Wl,-zmax-page-size=128   -ldraw -lgraph -lmath3d -lpacket -ldma -lpad -lm
+mips64r5900el-ps2-elf-strip --strip-all TMOD10.elf
+-rwxrwxrwx 1 nighty nighty 236404 Jan  2  1980 TMOD.elf
+-rwxrwxrwx 1 nighty nighty 236404 Dec 30 15:40 TMOD10.elf
+TMOD10.elf: ELF 32-bit LSB executable, MIPS, N32 MIPS-III version 1 (SYSV), statically linked, stripped

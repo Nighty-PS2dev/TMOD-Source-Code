@@ -1,0 +1,155 @@
+/* TMOD - Menu de 15 objetos (3 filas x 5 columnas). */
+
+#include <tamtypes.h>
+#include <draw.h>
+
+#include "menu.h"
+#include "hud.h"
+
+#define MENU_COLS 5
+#define MENU_ROWS 3
+
+static void close_menu(object_menu_t *menu)
+{
+	menu->open = 0;
+	menu->placing = 0;
+	menu->placement_valid = 0;
+	menu->placement_visible = 0;
+}
+
+void menu_init(object_menu_t *menu)
+{
+	menu->open = 0;
+	menu->selected = 0;
+	menu->placing = 0;
+	menu->placement_valid = 0;
+	menu->placement_visible = 0;
+	menu->placement_pos[0] = 0.0f;
+	menu->placement_pos[1] = 0.0f;
+	menu->placement_pos[2] = 0.0f;
+	menu->placement_pos[3] = 1.0f;
+}
+
+int menu_update(object_menu_t *menu, object_world_t *world,
+		camera_t *cam, const mesh_t *map)
+{
+	unsigned short pressed = cam->buttons_pressed;
+	int row, col;
+
+	if (!menu->open) {
+		if (pressed & TMOD_PAD_TRIANGLE) {
+			menu->open = 1;
+			menu->placing = 0;
+			menu->placement_valid = 0;
+			menu->placement_visible = 0;
+			return 1;
+		}
+		return 0;
+	}
+
+	/* Triangulo siempre cierra/cancela; Circle cancela solo la preview. */
+	if (pressed & TMOD_PAD_TRIANGLE) {
+		close_menu(menu);
+		return 1;
+	}
+	if (menu->placing) {
+		objects_compute_placement(world, menu, cam, map);
+		if (pressed & TMOD_PAD_CIRCLE) {
+			menu->placing = 0;
+			menu->placement_valid = 0;
+			menu->placement_visible = 0;
+			return 1;
+		}
+		if (pressed & TMOD_PAD_CROSS) {
+			if (menu->placement_valid) {
+				int index = objects_spawn(world, menu->selected,
+							 &menu->placement_pos);
+				if (index >= 0) {
+					close_menu(menu);
+					return 1;
+				}
+			}
+		}
+		return 1;
+	}
+
+	row = menu->selected / MENU_COLS;
+	col = menu->selected % MENU_COLS;
+	if (pressed & TMOD_PAD_UP) row = (row + MENU_ROWS - 1) % MENU_ROWS;
+	if (pressed & TMOD_PAD_DOWN) row = (row + 1) % MENU_ROWS;
+	if (pressed & TMOD_PAD_LEFT) col = (col + MENU_COLS - 1) % MENU_COLS;
+	if (pressed & TMOD_PAD_RIGHT) col = (col + 1) % MENU_COLS;
+	menu->selected = row * MENU_COLS + col;
+
+	if (pressed & TMOD_PAD_CROSS) {
+		menu->placing = 1;
+		menu->placement_valid = 0;
+		menu->placement_visible = 0;
+		objects_compute_placement(world, menu, cam, map);
+	}
+	/* El menu consume la entrada incluso si no hay un cambio. */
+	return 1;
+}
+
+#ifndef TMOD_HOST_TEST
+static qword_t *panel_rect(qword_t *q, int context, float x0, float y0,
+			   float x1, float y1, color_t color, int outline)
+{
+	rect_t r;
+	r.v0.x = x0; r.v0.y = y0; r.v0.z = 0;
+	r.v1.x = x1; r.v1.y = y1; r.v1.z = 0;
+	r.color = color;
+	if (outline) return draw_rect_outline(q, context, &r);
+	return draw_rect_filled(q, context, &r);
+}
+
+qword_t *menu_draw(qword_t *q, int context, const object_menu_t *menu,
+		   const object_world_t *world)
+{
+	color_t white = hud_color(255, 255, 255, 128);
+	color_t black = hud_color(0, 0, 0, 128);
+	color_t gray = hud_color(120, 120, 120, 128);
+	color_t orange = hud_color(255, 140, 20, 128);
+	color_t green = hud_color(20, 130, 50, 128);
+	color_t red = hud_color(200, 40, 30, 128);
+	int i;
+
+	if (!menu->open) return q;
+
+	if (menu->placing) {
+		/* Panel pequeno para no tapar la preview en el mundo. */
+		q = panel_rect(q, context, 20, 404, 620, 492, white, 0);
+		q = panel_rect(q, context, 20, 404, 620, 408, orange, 0);
+		q = hud_draw_text(q, context, world->types[menu->selected].name,
+				  34, 418, 2, black);
+		q = hud_draw_text(q, context,
+			"X: COLOCAR   CIRCULO: CANCELAR   TRIANGULO: CERRAR",
+			34, 446, 1, black);
+		return hud_draw_text(q, context,
+			menu->placement_valid ? "SUELO VALIDO" :
+			"APUNTA A UNA SUPERFICIE HORIZONTAL",
+			34, 470, 1, menu->placement_valid ? green : red);
+	}
+
+	/* El fondo blanco y la vista 3D los pone main.c. */
+	q = hud_draw_text(q, context, "OBJETOS", 30, 22, 3, black);
+	q = panel_rect(q, context, 30, 48, 610, 51, orange, 0);
+	for (i = 0; i < OBJECT_TYPE_COUNT; i++) {
+		float x = 26.0f + (i % MENU_COLS) * 118.0f;
+		float y = 62.0f + (i / MENU_COLS) * 42.0f;
+		int is_selected = i == menu->selected;
+		if (is_selected)
+			q = panel_rect(q, context, x, y, x + 112, y + 36, orange, 0);
+		q = panel_rect(q, context, x, y, x + 112, y + 36, gray, 1);
+		q = hud_draw_text(q, context, world->types[i].name,
+				  x + 8, y + 15, 1, black);
+	}
+	q = panel_rect(q, context, 120, 196, 520, 450, gray, 1);
+	q = hud_draw_text(q, context, world->types[menu->selected].name,
+			  132, 208, 2, black);
+	q = hud_draw_text(q, context, "D-PAD: MOVER   X: ELEGIR   TRIANGULO: CERRAR",
+			  30, 464, 1, black);
+	return hud_draw_text(q, context, "L1/R1: ARMA   CIRCULO: CORRER",
+			     30, 482, 1, gray);
+}
+#endif /* !TMOD_HOST_TEST */

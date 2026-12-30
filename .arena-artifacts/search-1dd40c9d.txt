@@ -1,0 +1,48 @@
+TMOD/src/object_models.c:14: static void set_v(VECTOR out, float x, float y, float z)
+TMOD/src/object_models.c:19: static void set_color(VECTOR out, float r, float g, float b)
+TMOD/src/object_models.c:24: static void obj_box(mesh_t *m, float x0, float y0, float z0,
+TMOD/src/object_models.c:31: static void obj_beam(mesh_t *m, float ax, float ay, float az,
+TMOD/src/object_models.c:47: static void obj_cyl_z(mesh_t *m, float cx, float cy, float z0, float z1,
+TMOD/src/object_models.c:66: static void obj_cyl_y(mesh_t *m, float cx, float cz, float y0, float y1,
+TMOD/src/object_models.c:85: static void obj_cyl_x(mesh_t *m, float cy, float cz, float x0, float x1,
+TMOD/src/object_models.c:104: static void set_bounds(object_type_t *type, float hx, float hy, float hz)
+TMOD/src/object_models.c:111: /* Los limites se calculan desde los vertices reales, no desde una caja
+TMOD/src/object_models.c:112: * aprox: asi la lampara, el semaforo y las consolas se apoyan bien. */
+TMOD/src/object_models.c:113: static void measure_bounds(object_type_t *type)
+TMOD/src/object_models.c:136: static void build_rock(mesh_t *m)
+TMOD/src/object_models.c:168: static void build_cardboard(mesh_t *m)
+TMOD/src/object_models.c:178: static void build_wood_crate(mesh_t *m)
+TMOD/src/object_models.c:193: static void build_metal_cube(mesh_t *m)
+TMOD/src/object_models.c:195: VECTOR metal; set_color(metal, 0.42f, 0.45f, 0.47f);
+TMOD/src/object_models.c:198: obj_box(m, -0.8f, -0.8f, -0.8f, 0.8f, 0.8f, 0.8f, metal);
+TMOD/src/object_models.c:209: static void build_tire(mesh_t *m)
+TMOD/src/object_models.c:227: static void build_stove(mesh_t *m)
+TMOD/src/object_models.c:252: static void build_chest(mesh_t *m)
+TMOD/src/object_models.c:268: static void build_traffic_light(mesh_t *m)
+TMOD/src/object_models.c:281: static void build_dynamite(mesh_t *m)
+TMOD/src/object_models.c:302: static void build_lamp(mesh_t *m)
+TMOD/src/object_models.c:313: static void build_console(mesh_t *m, int style)
+TMOD/src/object_models.c:342: static void build_pc(mesh_t *m)
+TMOD/src/object_models.c:348: VECTOR metal; set_color(metal, 0.28f, 0.31f, 0.35f);
+TMOD/src/object_models.c:358: obj_box(m, -0.85f, -0.65f, 1.27f, 0.85f, 0.55f, 1.38f, metal);
+TMOD/src/object_models.c:363: void object_model_build(object_type_t *type, int index)
+TMOD/src/object_models.c:373: case 0:
+TMOD/src/object_models.c:376: case 1:
+TMOD/src/object_models.c:379: case 2:
+TMOD/src/object_models.c:382: case 3:
+TMOD/src/object_models.c:384: set_bounds(type, 0.95f, 0.95f, 0.95f); build_metal_cube(m); break;
+TMOD/src/object_models.c:385: case 4:
+TMOD/src/object_models.c:388: case 5:
+TMOD/src/object_models.c:391: case 6:
+TMOD/src/object_models.c:394: case 7:
+TMOD/src/object_models.c:397: case 8:
+TMOD/src/object_models.c:400: case 9:
+TMOD/src/object_models.c:403: case 10:
+TMOD/src/object_models.c:405: set_bounds(type, 2.40f, 0.85f, 1.35f); build_console(m, 0); break;
+TMOD/src/object_models.c:406: case 11:
+TMOD/src/object_models.c:408: set_bounds(type, 2.40f, 0.85f, 1.35f); build_console(m, 1); break;
+TMOD/src/object_models.c:409: case 12:
+TMOD/src/object_models.c:411: set_bounds(type, 2.40f, 0.85f, 1.35f); build_console(m, 2); break;
+TMOD/src/object_models.c:412: case 13:
+TMOD/src/object_models.c:414: set_bounds(type, 2.40f, 0.85f, 1.35f); build_console(m, 3); break;
+TMOD/src/object_models.c:415: case 14:

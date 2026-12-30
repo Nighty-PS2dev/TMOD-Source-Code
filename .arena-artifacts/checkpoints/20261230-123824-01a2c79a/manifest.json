@@ -1,0 +1,24 @@
+{
+ "id": "20261230-123824-01a2c79a",
+ "lane": "a",
+ "chat_id": "45411d52-f7ab-4066-806c-7ac44cb76e3a",
+ "created": 1798645249,
+ "entries": [
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\install_ps2sdk.sh",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\build_tmod10.sh",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\menu.c",
+   "existed": true,
+   "store": "f2",
+   "size": 5279
+  }
+ ]
+}

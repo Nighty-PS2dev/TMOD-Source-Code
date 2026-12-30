@@ -1,0 +1,76 @@
+{
+ "id": "20261230-143819-01a2c808",
+ "lane": "a",
+ "chat_id": "01a2c801-e8d2-726e-83b5-ab70df01634e",
+ "created": 1798652463,
+ "entries": [
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\actors.h",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\actors.c",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\weapons.h",
+   "existed": true,
+   "store": "f2",
+   "size": 1477
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\weapons.c",
+   "existed": true,
+   "store": "f3",
+   "size": 12107
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\objects.h",
+   "existed": true,
+   "store": "f4",
+   "size": 3770
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\tmod.h",
+   "existed": true,
+   "store": "f5",
+   "size": 4628
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\menu.c",
+   "existed": true,
+   "store": "f6",
+   "size": 4494
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\src\\main.c",
+   "existed": true,
+   "store": "f7",
+   "size": 16988
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\Makefile",
+   "existed": true,
+   "store": "f8",
+   "size": 967
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\TMOD\\tools\\test_host.sh",
+   "existed": true,
+   "store": "f9",
+   "size": 1319
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\patch_actors.py",
+   "existed": false,
+   "store": null
+  },
+  {
+   "abs": "C:\\Users\\Usuario\\Documents\\TMOD\\MEMORY.md",
+   "existed": false,
+   "store": null
+  }
+ ]
+}

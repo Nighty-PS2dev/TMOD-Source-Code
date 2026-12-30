@@ -1,0 +1,12 @@
+prefix=${pcfiledir}/../..
+exec_prefix=${prefix}
+libdir=${pcfiledir}/../../lib
+includedir=${pcfiledir}/../../include
+
+Name: libmikmod
+Description: Library for playing Module Files and for Sound Effects
+Version: 3.3.13
+URL: http://mikmod.sourceforge.net/
+Libs: -L${libdir} -lmikmod
+Libs.private: 
+Cflags: -I${includedir}
